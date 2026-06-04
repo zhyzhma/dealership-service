@@ -1,0 +1,48 @@
+syntax = "proto3";
+
+option java_package = "ru.kirillvodu.grpc.car";
+option java_outer_classname = "CarServiceProto";
+option java_multiple_files = true;
+
+service CarGrpcService {
+  rpc GetAllCars(GetAllCarsRequest) returns (GetAllCarsResponse);
+  rpc GetCarById(GetCarByIdRequest) returns (GetCarByIdResponse);
+  rpc GetCarsByIds(GetCarsByIdsRequest) returns (GetCarsByIdsResponse);
+}
+
+message GetAllCarsRequest {}
+
+message GetCarByIdRequest {
+  string id = 1;
+}
+
+message GetCarsByIdsRequest {
+  repeated string ids = 1;
+}
+
+message CarProto {
+  string id = 1;
+  string base_price = 2;
+  string car_model_id = 3;
+  string color = 4;
+  string engine_id = 5;
+  string bodywork_id = 6;
+  string interior_id = 7;
+  string steering_wheel_id = 8;
+  string transmission_id = 9;
+  string wheels_id = 10;
+  bool reserved = 11;
+}
+
+message GetAllCarsResponse {
+  repeated CarProto cars = 1;
+}
+
+message GetCarsByIdsResponse {
+  repeated CarProto cars = 1;
+}
+
+message GetCarByIdResponse {
+  CarProto car = 1;
+  bool found = 2;
+}

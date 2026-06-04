@@ -1,0 +1,65 @@
+spring:
+  application:
+    name: dealership
+
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5433/dealership_db}
+    username: ${SPRING_DATASOURCE_USERNAME:postgres}
+    password: ${SPRING_DATASOURCE_PASSWORD:password}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        format_sql: true
+
+  liquibase:
+    change-log: changelog/db.changelog-master.xml
+    enabled: ${SPRING_LIQUIBASE_ENABLED:true}
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://keycloak:8080/realms/dealership_realm
+
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:kafka:9092}
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+    consumer:
+      group-id: order-service-group
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      auto-offset-reset: earliest
+
+server:
+  port: ${SERVER_PORT:8080}
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+keycloak:
+  admin:
+    server-url: ${KEYCLOAK_ADMIN_SERVER_URL:http://keycloak:8080}
+    realm: ${KEYCLOAK_ADMIN_REALM:dealership_realm}
+    client-id: ${KEYCLOAK_ADMIN_CLIENT_ID:dealership_backend_api}
+    username: ${KEYCLOAK_ADMIN_USERNAME:admin}
+    password: ${KEYCLOAK_ADMIN_PASSWORD:admin}
+
+storage:
+  client:
+    base-url: ${STORAGE_SERVICE_URL:http://storage_service:8081}
+    keycloak-client-secret: ${STORAGE_CLIENT_KEYCLOAK_SECRET:dealership-backend-secret}
+
+grpc:
+  server:
+    port: -1
+  client:
+    storage-service:
+      address: static://${STORAGE_GRPC_HOST:storage-service}:${STORAGE_GRPC_PORT:9091}
+      negotiation-type: plaintext
